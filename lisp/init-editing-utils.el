@@ -63,6 +63,12 @@
 ;; Don't hide the actual error msg with the noisy "next locus from <buffer>"
 (setq-default next-error-verbose nil)
 
+;;----------------------------------------------------------------------------
+;; TRAMP
+;;----------------------------------------------------------------------------
+(with-eval-after-load 'tramp
+  (add-to-list 'tramp-remote-path 'tramp-own-remote-path))
+
 
 
 ;; Huge files
