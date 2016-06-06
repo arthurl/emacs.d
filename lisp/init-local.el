@@ -23,6 +23,18 @@
 ;; Suppress automatic horizontal splitting of windows
 (setq split-height-threshold nil)
 
+;; Font
+;; see format: https://www.gnu.org/software/emacs/manual/html_node/emacs/Fonts.html
+;; Use `face-spec-set' rather than `set-face-font': the daemon has no GUI frame
+;; at init time, so `set-face-font' is a silent no-op there, while a face spec
+;; applies to every frame, including later emacsclient frames.
+;;(face-spec-set 'default '((t (:font "PragmataPro Mono-12"))))
+(face-spec-set 'default '((t (:font "Iosevka Term-11"))))  ;; 59 x 118
+;;(face-spec-set 'default '((t (:font "Fira Mono-10"))))  ;; 67 x 102
+;;(face-spec-set 'default '((t (:font "Source Code Pro-10"))))  ;; 64 x 102
+(face-spec-set 'variable-pitch '((t (:font "Fira Sans Light-12"))))
+(face-spec-set 'fixed-pitch '((t . (:inherit default))) 'face-defface-spec)
+
 
 
 ;;; Writing and language
