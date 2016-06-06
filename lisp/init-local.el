@@ -1,5 +1,38 @@
 ;;; Mode customisations
 
+;; Markdown
+(setq markdown-command
+      (list "pandoc" "-f" "markdown+tex_math_single_backslash" "-t" "html" "-s"
+            "--mathjax" "--highlight-style=tango"
+            ;; Hyphenation needs the page language.
+            "-M" "lang=en-GB"
+            ;; Otherwise a pipe table with a line over 72 chars gets fixed
+            ;; column widths from its |---| dashes (usually equal); let the
+            ;; browser size columns to their content instead.
+            "--columns=10000"
+            ;; Footnotes at the end of each top-level section rather than of the
+            ;; whole document; numbering still runs through it.
+            "--reference-location=section"
+            "--css" "https://cdn.jsdelivr.net/npm/latex.css@1.14.0/style.css"
+            ;; Linked after LaTeX.css, so these win. A 120ch column instead of
+            ;; its 80ch (the full page in print). pdflatex-like paragraphs:
+            ;; justified and hyphenated (with TeX's 2/3-letter minimums),
+            ;; indented rather than spaced, ragged headings and tables.
+            ;; text-wrap:pretty breaks lines looking at more than one line at a
+            ;; time, a little like TeX: Chrome rebalances a paragraph's last few
+            ;; lines to avoid a lone short word at its end. Browsers without it
+            ;; break lines as before. Diagram labels inherit it. Code blocks
+            ;; don't: a long line in one wraps (always for a block without a
+            ;; language, which pandoc gives white-space:pre-wrap, and in print
+            ;; for highlighted ones), and its wrapped lines were justified.
+            "--css" (concat "data:text/css,"
+                            (url-hexify-string
+                             "body { max-width: 120ch; text-align: justify; hyphenate-limit-chars: auto 2 3; text-wrap: pretty; }
+@media print { body { max-width: none; } }
+h1, h2, h3, h4, h5, h6, th, td, caption, figcaption { text-align: left; hyphens: manual; }
+pre { text-align: left; text-wrap-style: auto; }
+p + p { text-indent: var(--text-indent-size); margin-top: 0; }"))))
+
 
 
 ;;; Global customisations
