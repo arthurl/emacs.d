@@ -1,5 +1,14 @@
 ;;; Mode customisations
 
+;; Markdown
+(setq markdown-command
+      (list "pandoc" "-f" "markdown+tex_math_single_backslash+smart" "-t" "html" "-s"
+            "--mathjax" "--highlight-style=tango"
+            "--css" "https://cdn.jsdelivr.net/npm/latex.css@1.14.0/style.css"
+            ;; Override LaTeX.css's 80ch column linked after it, so it wins.
+            ;; %20 is a space.
+            "--css" "data:text/css,body{max-width:120ch}@media%20print{body{max-width:none}}"))
+
 
 
 ;;; Global customisations
