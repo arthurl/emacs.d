@@ -14,7 +14,15 @@
   (with-eval-after-load 'projectile
     (define-key projectile-mode-map (kbd "C-c p") 'projectile-command-map))
 
-  (maybe-require-package 'ibuffer-projectile))
+  (maybe-require-package 'ibuffer-projectile)
+
+  ;; Open project dir when switching to project
+  (setq-default projectile-switch-project-action #'projectile-dired)
+
+  ;; projectile-project-p is not autoloaded in the library :/
+  (autoload #'projectile-project-p "projectile")
+  ;; projectile-project-root is not autoloaded in the library
+  (autoload #'projectile-project-root "projectile"))
 
 
 (provide 'init-projectile)
