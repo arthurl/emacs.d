@@ -33,6 +33,10 @@ h1, h2, h3, h4, h5, h6, th, td, caption, figcaption { text-align: left; hyphens:
 pre { text-align: left; text-wrap-style: auto; }
 p + p { text-indent: var(--text-indent-size); margin-top: 0; }"))))
 
+;; Eglot
+(with-eval-after-load 'eglot
+  (setq eglot-confirm-server-initiated-edits nil))
+
 
 
 ;;; Global customisations
