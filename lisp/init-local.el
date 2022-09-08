@@ -9,6 +9,10 @@
             ;; %20 is a space.
             "--css" "data:text/css,body{max-width:120ch}@media%20print{body{max-width:none}}"))
 
+;; Eglot
+(with-eval-after-load 'eglot
+  (setq eglot-confirm-server-initiated-edits nil))
+
 
 
 ;;; Global customisations
