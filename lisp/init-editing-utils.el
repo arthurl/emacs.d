@@ -69,6 +69,10 @@
 (with-eval-after-load 'tramp
   (add-to-list 'tramp-remote-path 'tramp-own-remote-path))
 
+;; Use Control* options in SSH config
+;; WARNING: this variable doesn't do what you might think it does. Read docs!
+(setq-default tramp-use-connection-share nil)
+
 
 
 ;; Huge files
