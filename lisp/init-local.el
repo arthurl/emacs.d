@@ -7,6 +7,9 @@
 ;; Disable lax space matching
 (setq search-whitespace-regexp nil)
 
+;; Suppress automatic horizontal splitting of windows
+(setq split-height-threshold nil)
+
 
 
 ;;; Writing and language
