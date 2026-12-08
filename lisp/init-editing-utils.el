@@ -37,8 +37,13 @@
 
 (add-hook 'after-init-hook 'global-auto-revert-mode)
 (setq global-auto-revert-non-file-buffers t
+      ;; Also revert TRAMP buffers.
+      auto-revert-remote-files t
       auto-revert-verbose nil)
 (with-eval-after-load 'autorevert
+  ;; This regexp is computed when autorevert loads and excludes remote
+  ;; directories unless `auto-revert-remote-files' was already t then.
+  (setq auto-revert-notify-exclude-dir-regexp mounted-file-systems)
   (diminish 'auto-revert-mode))
 
 (add-hook 'after-init-hook 'transient-mark-mode)
