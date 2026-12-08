@@ -30,8 +30,10 @@
                              "body { max-width: 120ch; text-align: justify; hyphenate-limit-chars: auto 2 3; text-wrap: pretty; }
 @media print { body { max-width: none; } }
 h1, h2, h3, h4, h5, h6, th, td, caption, figcaption { text-align: left; hyphens: manual; }
-pre { text-align: left; text-wrap-style: auto; }
-p + p { text-indent: var(--text-indent-size); margin-top: 0; }"))))
+pre:not(.mermaid) { text-align: left; text-wrap-style: auto; }
+p + p { text-indent: var(--text-indent-size); margin-top: 0; }"))
+            ;; Draw ```mermaid blocks as diagrams with mermaid.js.
+            "--lua-filter" (expand-file-name "pandoc/mermaid.lua" user-emacs-directory)))
 
 ;; Eglot
 (with-eval-after-load 'eglot
