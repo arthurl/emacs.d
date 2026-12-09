@@ -13,6 +13,10 @@
      (append (default-value 'flycheck-disabled-checkers)
              '(emacs-lisp emacs-lisp-checkdoc emacs-lisp-package sh-shellcheck))))
 
+  ;; Flycheck's nix checker only runs `nix-instantiate --parse', which does not
+  ;; evaluate the file, so it is safe for untrusted content.
+  (put 'flymake-flycheck:nix 'flymake-always-safe t)
+
   (add-hook 'flymake-mode-hook 'flymake-flycheck-auto)
   (add-hook 'prog-mode-hook 'flymake-mode)
   (add-hook 'text-mode-hook 'flymake-mode))
