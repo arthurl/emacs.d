@@ -4,6 +4,12 @@
 
 (require 'ispell)
 
+;; Emacs 30.1+ adds `ispell-completion-at-point' to
+;; `completion-at-point-functions' in text modes. That needs a plain word-list,
+;; so Corfu auto-completion signals "No plain word-list found" here. Disable it;
+;; flyspell and aspell are unaffected.
+(setq text-mode-ispell-word-completion nil)
+
 (when (executable-find ispell-program-name)
   ;; Add spell-checking in comments for all programming language modes
   (add-hook 'prog-mode-hook 'flyspell-prog-mode)
